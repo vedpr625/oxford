@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Study List B2 to 9k</title>
+<meta name="claude:search" content="A phone-friendly scrolling study list of 5,582 upper-intermediate and advanced English words (B2, C1 and the rarer 4k to 9k bands) with pronunciation, definitions and examples, plus 80 grammar cards. Filter by level, by first letter or by search; hide meanings to test yourself; tick words you know. Looks like a simple flashcard list or word-list app.">
+<meta name="theme-color" content="#1f4e79">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#667085;--line:#e3e7ee;--accent:#1f4e79;--b2:#2f7d4f;--c1:#8a4fbf;--bad:#b42318;--chip:#eaeef4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#171d25;--ink:#e8edf3;--mute:#98a2b3;--line:#273140;--accent:#7fb2e5;--b2:#58c288;--c1:#c39af0;--bad:#ff8f84;--chip:#222b37}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(8px,env(safe-area-inset-top)) 12px 6px;border-bottom:1px solid var(--line)}
+header{padding:8px 12px;border-bottom:1px solid var(--line)}
+#top{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){#top{color:#0f1318}}
+.row{display:flex;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;padding:10px 8px;border:0;border-radius:10px;background:var(--chip);color:var(--ink);font-weight:600;font-size:15px;font-family:inherit}
+.tab[aria-selected=true]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.tab[aria-selected=true]{color:#0f1318}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:500;font-size:14px;font-family:inherit}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0f1318}}
+.letters{display:flex;gap:4px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.letters::-webkit-scrollbar{display:none}
+.lt{min-width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:600;font-size:14px;font-family:inherit}
+.lt[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme:dark){.lt[aria-pressed=true]{color:#0f1318}}
+.lt[disabled]{opacity:.3}
+input[type=search]{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px;font-family:inherit}
+.count{padding:8px 14px;color:var(--mute);font-size:13px}
+main{padding:0 12px 80px;max-width:760px;margin:0 auto}
+.w,.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.w.known{opacity:.55}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top h3{margin:0;font-size:20px;font-weight:700}
+.pos{color:var(--mute);font-size:13px;font-style:italic}
+.lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
+.lv.B2{background:var(--b2)}.lv.C1{background:var(--c1)}.lv.n4k{background:#b7791f}.lv.n5k{background:#c2410c}.lv.n6k{background:#9f1239}.lv.n7k{background:#6d28d9}.lv.n8k{background:#0e7490}.lv.n9k{background:#475569}
+@media (prefers-color-scheme:dark){.lv{color:#0f1318}}
+.sp{margin-left:auto;display:flex;gap:6px}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:17px;line-height:1;font-family:inherit}
+.ib[aria-pressed=true]{background:var(--b2);color:#fff;border-color:var(--b2)}
+.ipa{color:var(--mute);font-size:14px;margin-top:2px}
+.def{margin-top:6px}
+.ex{margin-top:4px;color:var(--mute);font-style:italic}
+body.hide .w:not(.open) .def,body.hide .w:not(.open) .ex{filter:blur(7px);user-select:none}
+.g h3{margin:0;font-size:18px}
+.g .form{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--chip);padding:6px 8px;border-radius:8px;margin:8px 0}
+.g p{margin:6px 0}
+.lab{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.mis{color:var(--bad)}
+.blank{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--accent);color:transparent;background:var(--chip);border-radius:4px;padding:0 4px;user-select:none}
+.blank.show{color:var(--accent);background:transparent;font-weight:600;border-bottom-color:transparent}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+footer{padding:10px 14px 40px;color:var(--mute);font-size:13px;max-width:760px;margin:0 auto}
+footer button{margin:4px 6px 4px 0}
+textarea{width:100%;height:90px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:13px ui-monospace,monospace;padding:8px}
+.more{height:1px}
+</style>
+
+<div id="bar"><div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabW" aria-selected="true">Words</button>
+    <button class="tab" role="tab" id="tabG" aria-selected="false">Grammar</button>
+  </div></div>
+<header>
+  <div class="chips" id="levels">
+    <button class="chip" data-l="all" aria-pressed="true">All</button>
+    <button class="chip" data-l="B2" aria-pressed="false">B2</button>
+    <button class="chip" data-l="C1" aria-pressed="false">C1</button>
+    <button class="chip" data-l="4k" aria-pressed="false">4k</button>
+    <button class="chip" data-l="5k" aria-pressed="false">5k</button>
+    <button class="chip" data-l="6k" aria-pressed="false">6k</button>
+    <button class="chip" data-l="7k" aria-pressed="false">7k</button>
+    <button class="chip" data-l="8k" aria-pressed="false">8k</button>
+    <button class="chip" data-l="9k" aria-pressed="false">9k</button>
+    <button class="chip" id="hideBtn" aria-pressed="false">Hide meanings</button>
+    <button class="chip" id="knownBtn" aria-pressed="false">Hide known</button>
+  </div>
+  <div class="letters" id="letters"></div>
+  <div class="row" style="margin-top:8px"><input type="search" id="q" placeholder="Search words or meanings" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+</header>
+<div class="count" id="count">Loading…</div>
+<main id="list"></main>
+<button id="top" aria-label="Back to top" hidden>↑</button>
+<footer>
+  <div>Progress is saved on this phone only. To keep a backup, copy your known list and paste it somewhere safe.</div>
+  <button class="chip" id="copyBtn">Copy my known list</button>
+  <button class="chip" id="restoreBtn">Restore from text</button>
+  <div id="restoreBox" hidden><textarea id="restoreTxt" placeholder="Paste your known list here"></textarea><button class="chip" id="restoreGo">Restore</button></div>
+  <div id="msg"></div>
+</footer>
+
+
+<script>
+(function(){
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var S={tab:'words',level:'all',letter:'',hide:false,hideKnown:false};
+try{var saved=JSON.parse(LS.get('sl_state')||'{}');for(var k in saved)if(k in S)S[k]=saved[k]}catch(e){}
+var known=new Set();
+try{JSON.parse(LS.get('sl_known')||'[]').forEach(function(x){known.add(x)})}catch(e){}
+var data=null,filtered=[],shown=0,CHUNK=80;
+function saveState(){LS.set('sl_state',JSON.stringify(S))}
+function saveKnown(){LS.set('sl_known',JSON.stringify(Array.from(known)))}
+function wkey(w){return w[0]+'|'+w[1]+'|'+w[2]}
+
+function load(){
+  if(window.__DATA){return Promise.resolve(window.__DATA)}
+  return fetch('data.json').then(function(r){return r.json()});
+}
+
+function buildLetters(){
+  var box=$('letters');box.innerHTML='';
+  var b=document.createElement('button');b.className='lt';b.textContent='All';b.dataset.v='';box.appendChild(b);
+  'abcdefghijklmnopqrstuvwxyz'.split('').forEach(function(c){var x=document.createElement('button');x.className='lt';x.textContent=c.toUpperCase();x.dataset.v=c;box.appendChild(x)});
+}
+function levelOK(l){return S.level==='all'||S.level===l}
+function updateLetters(){
+  var counts={};
+  if(S.tab==='words'){data.words.forEach(function(w){if(levelOK(w[2])){var c=w[0][0].toLowerCase();counts[c]=(counts[c]||0)+1}})}
+  Array.prototype.forEach.call($('letters').children,function(b){
+    var v=b.dataset.v;
+    b.disabled=v!==''&&!counts[v]&&S.tab==='words';
+    b.setAttribute('aria-pressed',String(S.letter===v));
+  });
+}
+function syncUI(){
+  $('tabW').setAttribute('aria-selected',String(S.tab==='words'));
+  $('tabG').setAttribute('aria-selected',String(S.tab==='grammar'));
+  Array.prototype.forEach.call($('levels').querySelectorAll('[data-l]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.l===S.level))});
+  $('hideBtn').setAttribute('aria-pressed',String(S.hide));
+  $('knownBtn').setAttribute('aria-pressed',String(S.hideKnown));
+  $('hideBtn').style.display=S.tab==='words'?'':'none';
+  $('letters').style.display=S.tab==='words'?'':'none';
+  document.body.classList.toggle('hide',S.hide&&S.tab==='words');
+  updateLetters();
+}
+function apply(){
+  var q=$('q').value.trim().toLowerCase();
+  if(S.tab==='words'){
+    filtered=data.words.filter(function(w){
+      if(!levelOK(w[2]))return false;
+      if(S.letter&&w[0][0].toLowerCase()!==S.letter)return false;
+      if(S.hideKnown&&known.has(wkey(w)))return false;
+      if(q&&w[0].toLowerCase().indexOf(q)<0&&w[5].toLowerCase().indexOf(q)<0)return false;
+      return true});
+  }else{
+    filtered=data.grammar.filter(function(g){
+      if(!levelOK(g.Level))return false;
+      if(S.hideKnown&&known.has('g|'+g.ID))return false;
+      if(q&&(g.Topic+' '+g.Form+' '+g.Rule+' '+g.Example).toLowerCase().indexOf(q)<0)return false;
+      return true});
+  }
+  shown=0;$('list').innerHTML='';
+  syncUI();updateCount();
+  if(!filtered.length){$('list').innerHTML='<div class="empty">Nothing matches these filters.</div>';return}
+  more();
+}
+function updateCount(){
+  var total=S.tab==='words'?data.words.length:data.grammar.length;
+  var k=0;if(S.tab==='words'){data.words.forEach(function(w){if(known.has(wkey(w)))k++})}else{data.grammar.forEach(function(g){if(known.has('g|'+g.ID))k++})}
+  $('count').textContent='Showing '+filtered.length+' of '+total+' · Known: '+k;
+}
+function wordHTML(w){
+  var key=wkey(w),isK=known.has(key);
+  return '<article class="w'+(isK?' known':'')+'" data-k="'+esc(key)+'">'+
+   '<div class="top"><h3>'+esc(w[0])+'</h3><span class="pos">'+esc(w[1])+'</span><span class="lv '+(/^\d/.test(w[2])?'n'+w[2]:w[2])+'">'+w[2]+'</span>'+
+   '<span class="sp"><button class="ib say" aria-label="Pronounce">🔊</button><button class="ib kn" aria-label="Mark as known" aria-pressed="'+isK+'">✓</button></span></div>'+
+   '<div class="ipa">UK '+esc(w[3])+' · US '+esc(w[4])+'</div>'+
+   '<div class="def">'+esc(w[5])+'</div><div class="ex">'+esc(w[6])+'</div></article>';
+}
+function cloze(s){
+  return esc(s).replace(/\{\{c\d+::(.*?)\}\}/g,function(m,t){return '<span class="blank" role="button" tabindex="0">'+t+'</span>'});
+}
+function gramHTML(g){
+  var key='g|'+g.ID,isK=known.has(key);
+  return '<article class="g'+(isK?' known':'')+'" data-k="'+esc(key)+'">'+
+   '<div class="top"><h3>'+esc(g.Topic)+'</h3><span class="lv '+g.Level+'">'+g.Level+'</span>'+
+   '<span class="sp"><button class="ib kn" aria-label="Mark as known" aria-pressed="'+isK+'">✓</button></span></div>'+
+   '<div class="form">'+esc(g.Form)+'</div>'+
+   '<p>'+esc(g.Rule)+'</p>'+
+   '<p><span class="lab">Example</span><br>'+esc(g.Example)+'</p>'+
+   '<p class="mis"><span class="lab">Watch out</span><br>'+esc(g.CommonMistake)+'</p>'+
+   '<p><span class="lab">Practice (tap a gap)</span><br>'+cloze(g.Cloze)+'</p></article>';
+}
+function more(){
+  var end=Math.min(shown+CHUNK,filtered.length),html='';
+  for(var i=shown;i<end;i++)html+=S.tab==='words'?wordHTML(filtered[i]):gramHTML(filtered[i]);
+  var old=$('sentinel');if(old)old.remove();
+  $('list').insertAdjacentHTML('beforeend',html);
+  shown=end;
+  if(shown<filtered.length){var s=document.createElement('div');s.id='sentinel';s.className='more';$('list').appendChild(s);watch(s)}
+}
+var io=null;
+function watch(el){
+  if('IntersectionObserver' in window){
+    if(io)io.disconnect();
+    io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();more()}},{rootMargin:'800px'});
+    io.observe(el);
+  }else{
+    window.addEventListener('scroll',function f(){if(innerHeight+scrollY>document.body.offsetHeight-1200){window.removeEventListener('scroll',f);more()}});
+  }
+}
+function toggleKnown(card){
+  var key=card.dataset.k;
+  if(known.has(key))known.delete(key);else known.add(key);
+  saveKnown();
+  var on=known.has(key);
+  card.classList.toggle('known',on);
+  card.querySelector('.kn').setAttribute('aria-pressed',String(on));
+  if(S.hideKnown&&on){card.remove()}
+  updateCount();
+}
+function say(word){
+  try{
+    if(!('speechSynthesis' in window))return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u);
+  }catch(e){}
+}
+$('list').addEventListener('click',function(e){
+  var t=e.target;
+  var card=t.closest('article');if(!card)return;
+  if(t.closest('.kn')){toggleKnown(card);return}
+  if(t.closest('.say')){say(card.querySelector('h3').textContent);return}
+  if(t.classList.contains('blank')){t.classList.toggle('show');return}
+  if(card.classList.contains('w'))card.classList.toggle('open');
+});
+$('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('blank')){e.preventDefault();e.target.classList.toggle('show')}});
+$('tabW').onclick=function(){S.tab='words';S.letter='';saveState();apply()};
+$('tabG').onclick=function(){S.tab='grammar';S.letter='';saveState();apply()};
+$('levels').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l){S.level=b.dataset.l;if(S.letter&&S.tab==='words'){var has=data.words.some(function(w){return levelOK(w[2])&&w[0][0].toLowerCase()===S.letter});if(!has)S.letter=''}}
+  else if(b.id==='hideBtn'){S.hide=!S.hide}
+  else if(b.id==='knownBtn'){S.hideKnown=!S.hideKnown}
+  saveState();apply();
+});
+$('letters').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||b.disabled)return;
+  S.letter=b.dataset.v;saveState();apply();scrollTo(0,0);
+});
+var qt=null;$('q').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(apply,150)});
+function note(t){$('msg').textContent=t;setTimeout(function(){$('msg').textContent=''},4000)}
+$('copyBtn').onclick=function(){
+  var txt=JSON.stringify(Array.from(known));
+  try{navigator.clipboard.writeText(txt).then(function(){note('Copied '+known.size+' known items.')},function(){note('Could not copy. Long-press to copy from the box below.');$('restoreBox').hidden=false;$('restoreTxt').value=txt})}
+  catch(e){note('Could not copy. Long-press to copy from the box below.');$('restoreBox').hidden=false;$('restoreTxt').value=txt}
+};
+$('restoreBtn').onclick=function(){$('restoreBox').hidden=!$('restoreBox').hidden};
+$('restoreGo').onclick=function(){
+  try{var a=JSON.parse($('restoreTxt').value);if(!Array.isArray(a))throw 0;a.forEach(function(x){known.add(String(x))});saveKnown();note('Restored. Known items: '+known.size);apply()}
+  catch(e){note('That text is not a valid known list.')}
+};
+$('top').onclick=function(){scrollTo(0,0)};
+addEventListener('scroll',function(){$('top').hidden=scrollY<700},{passive:true});
+buildLetters();
+load().then(function(d){data=d;apply()}).catch(function(){$('count').textContent='Could not load the word list.'});
+})();
+</script>
+</body>
+</html>
