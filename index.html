@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English Study List B2 to 9k</title>
-<meta name="claude:search" content="A phone-friendly scrolling study list of 5,582 upper-intermediate and advanced English words (B2, C1 and the rarer 4k to 9k bands) with pronunciation, definitions and examples, plus 80 grammar cards. Filter by level, by first letter or by search; hide meanings to test yourself; tick words you know. Looks like a simple flashcard list or word-list app.">
+<meta name="claude:search" content="A phone-friendly scrolling study list of 5,582 upper-intermediate and advanced English words (B2, C1 and the rarer 4k to 9k bands) with pronunciation, definitions and examples, plus 488 phrase cards (200 Oxford B2 and C1 phrases and 288 meanings of the 150 most common phrasal verbs) and 80 grammar cards. Filter by level, by first letter or by search; hide meanings to test yourself; tick words you know. Looks like a simple flashcard list or word-list app.">
 <meta name="theme-color" content="#1f4e79">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#667085;--line:#e3e7ee;--accent:#1f4e79;--b2:#2f7d4f;--c1:#8a4fbf;--bad:#b42318;--chip:#eaeef4}
@@ -46,7 +46,7 @@ main{padding:0 12px 80px;max-width:760px;margin:0 auto}
 .top h3{margin:0;font-size:20px;font-weight:700}
 .pos{color:var(--mute);font-size:13px;font-style:italic}
 .lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
-.lv.B2{background:var(--b2)}.lv.C1{background:var(--c1)}.lv.n4k{background:#b7791f}.lv.n5k{background:#c2410c}.lv.n6k{background:#9f1239}.lv.n7k{background:#6d28d9}.lv.n8k{background:#0e7490}.lv.n9k{background:#475569}
+.lv.B2{background:var(--b2)}.lv.C1{background:var(--c1)}.lv.n4k{background:#b7791f}.lv.n5k{background:#c2410c}.lv.n6k{background:#9f1239}.lv.n7k{background:#6d28d9}.lv.n8k{background:#0e7490}.lv.n9k{background:#475569}.lv.PV{background:#0f766e}
 @media (prefers-color-scheme:dark){.lv{color:#0f1318}}
 .sp{margin-left:auto;display:flex;gap:6px}
 .ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:17px;line-height:1;font-family:inherit}
@@ -71,6 +71,7 @@ textarea{width:100%;height:90px;margin-top:8px;border:1px solid var(--line);bord
 
 <div id="bar"><div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabW" aria-selected="true">Words</button>
+    <button class="tab" role="tab" id="tabP" aria-selected="false">Phrases</button>
     <button class="tab" role="tab" id="tabG" aria-selected="false">Grammar</button>
   </div></div>
 <header>
@@ -84,11 +85,12 @@ textarea{width:100%;height:90px;margin-top:8px;border:1px solid var(--line);bord
     <button class="chip" data-l="7k" aria-pressed="false">7k</button>
     <button class="chip" data-l="8k" aria-pressed="false">8k</button>
     <button class="chip" data-l="9k" aria-pressed="false">9k</button>
+    <button class="chip" data-l="PV" aria-pressed="false">Phrasal verbs</button>
     <button class="chip" id="hideBtn" aria-pressed="false">Hide meanings</button>
     <button class="chip" id="knownBtn" aria-pressed="false">Hide known</button>
   </div>
   <div class="letters" id="letters"></div>
-  <div class="row" style="margin-top:8px"><input type="search" id="q" placeholder="Search words or meanings" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="row" style="margin-top:8px"><input type="search" id="q" placeholder="Search words, phrases or meanings" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
 </header>
 <div class="count" id="count">Loading…</div>
 <main id="list"></main>
@@ -115,6 +117,7 @@ var data=null,filtered=[],shown=0,CHUNK=80;
 function saveState(){LS.set('sl_state',JSON.stringify(S))}
 function saveKnown(){LS.set('sl_known',JSON.stringify(Array.from(known)))}
 function wkey(w){return w[0]+'|'+w[1]+'|'+w[2]}
+function pkey(p){return p[2]==='PV'?'p|'+p[0]+'|PV|'+p[3]:'p|'+p[0]+'|'+p[2]}
 
 function load(){
   if(window.__DATA){return Promise.resolve(window.__DATA)}
@@ -139,12 +142,13 @@ function updateLetters(){
 function syncUI(){
   $('tabW').setAttribute('aria-selected',String(S.tab==='words'));
   $('tabG').setAttribute('aria-selected',String(S.tab==='grammar'));
-  Array.prototype.forEach.call($('levels').querySelectorAll('[data-l]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.l===S.level))});
+  $('tabP').setAttribute('aria-selected',String(S.tab==='phrases'));
+  Array.prototype.forEach.call($('levels').querySelectorAll('[data-l]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.l===S.level));var l=b.dataset.l;var showIt=(l==='PV')?(S.tab==='phrases'):(S.tab==='words'||l==='all'||l==='B2'||l==='C1');b.style.display=showIt?'':'none'});
   $('hideBtn').setAttribute('aria-pressed',String(S.hide));
   $('knownBtn').setAttribute('aria-pressed',String(S.hideKnown));
-  $('hideBtn').style.display=S.tab==='words'?'':'none';
+  $('hideBtn').style.display=S.tab!=='grammar'?'':'none';
   $('letters').style.display=S.tab==='words'?'':'none';
-  document.body.classList.toggle('hide',S.hide&&S.tab==='words');
+  document.body.classList.toggle('hide',S.hide&&S.tab!=='grammar');
   updateLetters();
 }
 function apply(){
@@ -155,6 +159,12 @@ function apply(){
       if(S.letter&&w[0][0].toLowerCase()!==S.letter)return false;
       if(S.hideKnown&&known.has(wkey(w)))return false;
       if(q&&w[0].toLowerCase().indexOf(q)<0&&w[5].toLowerCase().indexOf(q)<0)return false;
+      return true});
+  }else if(S.tab==='phrases'){
+    filtered=data.phrases.filter(function(p){
+      if(!levelOK(p[2]))return false;
+      if(S.hideKnown&&known.has(pkey(p)))return false;
+      if(q&&p[0].toLowerCase().indexOf(q)<0&&p[3].toLowerCase().indexOf(q)<0&&p[1].toLowerCase().indexOf(q)<0)return false;
       return true});
   }else{
     filtered=data.grammar.filter(function(g){
@@ -169,8 +179,8 @@ function apply(){
   more();
 }
 function updateCount(){
-  var total=S.tab==='words'?data.words.length:data.grammar.length;
-  var k=0;if(S.tab==='words'){data.words.forEach(function(w){if(known.has(wkey(w)))k++})}else{data.grammar.forEach(function(g){if(known.has('g|'+g.ID))k++})}
+  var total=S.tab==='words'?data.words.length:S.tab==='phrases'?data.phrases.length:data.grammar.length;
+  var k=0;if(S.tab==='words'){data.words.forEach(function(w){if(known.has(wkey(w)))k++})}else if(S.tab==='phrases'){data.phrases.forEach(function(p){if(known.has(pkey(p)))k++})}else{data.grammar.forEach(function(g){if(known.has('g|'+g.ID))k++})}
   $('count').textContent='Showing '+filtered.length+' of '+total+' · Known: '+k;
 }
 function wordHTML(w){
@@ -180,6 +190,13 @@ function wordHTML(w){
    '<span class="sp"><button class="ib say" aria-label="Pronounce">🔊</button><button class="ib kn" aria-label="Mark as known" aria-pressed="'+isK+'">✓</button></span></div>'+
    '<div class="ipa">UK '+esc(w[3])+' · US '+esc(w[4])+'</div>'+
    '<div class="def">'+esc(w[5])+'</div><div class="ex">'+esc(w[6])+'</div></article>';
+}
+function phraseHTML(p){
+  var key=pkey(p),isK=known.has(key);
+  return '<article class="w'+(isK?' known':'')+'" data-k="'+esc(key)+'">'+
+   '<div class="top"><h3>'+esc(p[0])+'</h3><span class="pos">'+esc(p[1])+'</span><span class="lv '+p[2]+'">'+p[2]+'</span>'+
+   '<span class="sp"><button class="ib say" aria-label="Pronounce">🔊</button><button class="ib kn" aria-label="Mark as known" aria-pressed="'+isK+'">✓</button></span></div>'+
+   '<div class="def">'+esc(p[3])+'</div><div class="ex">'+esc(p[4])+'</div></article>';
 }
 function cloze(s){
   return esc(s).replace(/\{\{c\d+::(.*?)\}\}/g,function(m,t){return '<span class="blank" role="button" tabindex="0">'+t+'</span>'});
@@ -197,7 +214,7 @@ function gramHTML(g){
 }
 function more(){
   var end=Math.min(shown+CHUNK,filtered.length),html='';
-  for(var i=shown;i<end;i++)html+=S.tab==='words'?wordHTML(filtered[i]):gramHTML(filtered[i]);
+  for(var i=shown;i<end;i++)html+=S.tab==='words'?wordHTML(filtered[i]):S.tab==='phrases'?phraseHTML(filtered[i]):gramHTML(filtered[i]);
   var old=$('sentinel');if(old)old.remove();
   $('list').insertAdjacentHTML('beforeend',html);
   shown=end;
@@ -227,6 +244,7 @@ function say(word){
   try{
     if(!('speechSynthesis' in window))return;
     speechSynthesis.cancel();
+    word=word.replace(/sb\/sth\/yourself/g,'someone, something or yourself').replace(/sb\/sth/g,'someone or something').replace(/\bsth\b/g,'something').replace(/\bsb\b/g,'someone').replace(/…/g,'');
     var u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -239,8 +257,9 @@ $('list').addEventListener('click',function(e){
   if(card.classList.contains('w'))card.classList.toggle('open');
 });
 $('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('blank')){e.preventDefault();e.target.classList.toggle('show')}});
-$('tabW').onclick=function(){S.tab='words';S.letter='';saveState();apply()};
-$('tabG').onclick=function(){S.tab='grammar';S.letter='';saveState();apply()};
+$('tabW').onclick=function(){S.tab='words';S.letter='';if(S.level==='PV')S.level='all';saveState();apply()};
+$('tabG').onclick=function(){S.tab='grammar';S.letter='';if(S.level!=='all'&&S.level!=='B2'&&S.level!=='C1')S.level='all';saveState();apply()};
+$('tabP').onclick=function(){S.tab='phrases';S.letter='';if(S.level!=='all'&&S.level!=='B2'&&S.level!=='C1'&&S.level!=='PV')S.level='all';saveState();apply()};
 $('levels').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   if(b.dataset.l){S.level=b.dataset.l;if(S.letter&&S.tab==='words'){var has=data.words.some(function(w){return levelOK(w[2])&&w[0][0].toLowerCase()===S.letter});if(!has)S.letter=''}}
