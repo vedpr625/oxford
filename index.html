@@ -54,7 +54,9 @@ main{padding:0 12px 80px;max-width:760px;margin:0 auto}
 .ipa{color:var(--mute);font-size:14px;margin-top:2px}
 .def{margin-top:6px}
 .ex{margin-top:4px;color:var(--mute);font-style:italic}
-body.hide .w:not(.open) .def,body.hide .w:not(.open) .ex{filter:blur(7px);user-select:none}
+.pt,.nt{margin-top:6px;font-size:.92em}
+.rv{display:flex;gap:8px;margin-top:10px}
+body.hide .w:not(.open) .def,body.hide .w:not(.open) .ex,body.hide .w:not(.open) .pt,body.hide .w:not(.open) .nt{filter:blur(7px);user-select:none}
 .g h3{margin:0;font-size:18px}
 .g .form{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--chip);padding:6px 8px;border-radius:8px;margin:8px 0}
 .g p{margin:6px 0}
@@ -89,6 +91,10 @@ textarea{width:100%;height:90px;margin-top:8px;border:1px solid var(--line);bord
     <button class="chip" id="hideBtn" aria-pressed="false">Hide meanings</button>
     <button class="chip" id="knownBtn" aria-pressed="false">Hide known</button>
   </div>
+  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="study">
+    <button class="chip" id="todayBtn" aria-pressed="false">Today's 10</button>
+    <button class="chip" id="reviewBtn" aria-pressed="false">Review</button>
+  </div>
   <div class="letters" id="letters"></div>
   <div class="row" style="margin-top:8px"><input type="search" id="q" placeholder="Search words, phrases or meanings" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
 </header>
@@ -97,7 +103,7 @@ textarea{width:100%;height:90px;margin-top:8px;border:1px solid var(--line);bord
 <button id="top" aria-label="Back to top" hidden>↑</button>
 <footer>
   <div>Progress is saved on this phone only. To keep a backup, copy your known list and paste it somewhere safe.</div>
-  <button class="chip" id="copyBtn">Copy my known list</button>
+  <button class="chip" id="copyBtn">Copy my progress</button>
   <button class="chip" id="restoreBtn">Restore from text</button>
   <div id="restoreBox" hidden><textarea id="restoreTxt" placeholder="Paste your known list here"></textarea><button class="chip" id="restoreGo">Restore</button></div>
   <div id="msg"></div>
@@ -114,6 +120,40 @@ try{var saved=JSON.parse(LS.get('sl_state')||'{}');for(var k in saved)if(k in S)
 var known=new Set();
 try{JSON.parse(LS.get('sl_known')||'[]').forEach(function(x){known.add(x)})}catch(e){}
 var data=null,filtered=[],shown=0,CHUNK=80;
+var STEPS=[1,3,7,30],view='',learn={},today10={};
+try{learn=JSON.parse(LS.get('sl_learn')||'{}')||{}}catch(e){}
+try{today10=JSON.parse(LS.get('sl_today')||'{}')||{}}catch(e){}
+function day(n){var d=new Date();d.setDate(d.getDate()+(n||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function saveLearn(){LS.set('sl_learn',JSON.stringify(learn))}
+function isDue(k){return !!learn[k]&&learn[k].due<=day()&&!known.has(k)}
+function todayKeys(){
+  if(today10.date!==day())today10={date:day(),sets:{}};
+  var set=today10.sets[S.level];
+  if(!set){
+    var pool=data.words.filter(function(w){var k=wkey(w);return levelOK(w[2])&&!known.has(k)&&!learn[k]});
+    set=[];while(set.length<10&&pool.length)set.push(wkey(pool.splice(Math.floor(Math.random()*pool.length),1)[0]));
+    set.forEach(function(k){learn[k]={s:0,due:day(STEPS[0])}});
+    today10.sets[S.level]=set;saveLearn();LS.set('sl_today',JSON.stringify(today10));
+  }
+  return new Set(set);
+}
+function studyUI(){
+  var n=0;data.words.forEach(function(w){if(isDue(wkey(w)))n++});
+  $('study').style.display=S.tab==='words'?'flex':'none';
+  $('reviewBtn').textContent='Review ('+n+' due)';
+  $('reviewBtn').setAttribute('aria-pressed',String(view==='review'));
+  $('todayBtn').setAttribute('aria-pressed',String(view==='today'));
+}
+function answer(card,ok){
+  var k=card.dataset.k,x=learn[k];if(!x)return;
+  if(!ok){x.s=0;x.due=day(STEPS[0])}
+  else if(x.s+1<STEPS.length){x.s++;x.due=day(STEPS[x.s])}
+  else{delete learn[k];known.add(k);saveKnown()}
+  saveLearn();card.remove();
+  filtered=filtered.filter(function(w){return wkey(w)!==k});shown--;
+  studyUI();updateCount();
+  if(!$('list').querySelector('article')){if(filtered.length)apply();else $('list').innerHTML='<div class="empty">Review finished for today.</div>'}
+}
 function saveState(){LS.set('sl_state',JSON.stringify(S))}
 function saveKnown(){LS.set('sl_known',JSON.stringify(Array.from(known)))}
 function wkey(w){return w[0]+'|'+w[1]+'|'+w[2]}
@@ -148,12 +188,18 @@ function syncUI(){
   $('knownBtn').setAttribute('aria-pressed',String(S.hideKnown));
   $('hideBtn').style.display=S.tab!=='grammar'?'':'none';
   $('letters').style.display=S.tab==='words'?'':'none';
-  document.body.classList.toggle('hide',S.hide&&S.tab!=='grammar');
+  document.body.classList.toggle('hide',(S.hide||view==='review')&&S.tab!=='grammar');
+  if(view)$('letters').style.display='none';
+  studyUI();
   updateLetters();
 }
 function apply(){
   var q=$('q').value.trim().toLowerCase();
-  if(S.tab==='words'){
+  if(S.tab==='words'&&view==='review'){
+    filtered=data.words.filter(function(w){return isDue(wkey(w))});
+  }else if(S.tab==='words'&&view==='today'){
+    var t=todayKeys();filtered=data.words.filter(function(w){return t.has(wkey(w))});
+  }else if(S.tab==='words'){
     filtered=data.words.filter(function(w){
       if(!levelOK(w[2]))return false;
       if(S.letter&&w[0][0].toLowerCase()!==S.letter)return false;
@@ -175,7 +221,7 @@ function apply(){
   }
   shown=0;$('list').innerHTML='';
   syncUI();updateCount();
-  if(!filtered.length){$('list').innerHTML='<div class="empty">Nothing matches these filters.</div>';return}
+  if(!filtered.length){$('list').innerHTML='<div class="empty">'+(view==='review'?'Nothing is due for review today.':view==='today'?'No new words left at this level.':'Nothing matches these filters.')+'</div>';return}
   more();
 }
 function updateCount(){
@@ -187,9 +233,12 @@ function wordHTML(w){
   var key=wkey(w),isK=known.has(key);
   return '<article class="w'+(isK?' known':'')+'" data-k="'+esc(key)+'">'+
    '<div class="top"><h3>'+esc(w[0])+'</h3><span class="pos">'+esc(w[1])+'</span><span class="lv '+(/^\d/.test(w[2])?'n'+w[2]:w[2])+'">'+w[2]+'</span>'+
-   '<span class="sp"><button class="ib say" aria-label="Pronounce">🔊</button><button class="ib kn" aria-label="Mark as known" aria-pressed="'+isK+'">✓</button></span></div>'+
+   '<span class="sp"><button class="ib say" aria-label="Pronounce">🔊</button><button class="ib ln" aria-label="Learn this word" title="Learn this word" aria-pressed="'+!!learn[key]+'">'+(learn[key]?'★':'☆')+'</button><button class="ib kn" aria-label="Mark as known" aria-pressed="'+isK+'">✓</button></span></div>'+
    '<div class="ipa">UK '+esc(w[3])+' · US '+esc(w[4])+'</div>'+
-   '<div class="def">'+esc(w[5])+'</div><div class="ex">'+esc(w[6])+'</div></article>';
+   '<div class="def">'+esc(w[5])+'</div><div class="ex">'+esc(w[6])+'</div>'+
+   (w[7]?'<div class="pt"><b>Goes with:</b> '+esc(w[7])+'</div>':'')+
+   (w[8]?'<div class="nt"><b>Note:</b> '+esc(w[8])+'</div>':'')+
+   (view==='review'?'<div class="rv"><button class="chip ok">Remembered</button><button class="chip no">Forgot</button></div>':'')+'</article>';
 }
 function phraseHTML(p){
   var key=pkey(p),isK=known.has(key);
@@ -235,10 +284,12 @@ function toggleKnown(card){
   if(known.has(key))known.delete(key);else known.add(key);
   saveKnown();
   var on=known.has(key);
+  if(on&&learn[key]){delete learn[key];saveLearn();var l=card.querySelector('.ln');if(l){l.textContent='☆';l.setAttribute('aria-pressed','false')}}
+  if(view==='review'&&on){card.remove();filtered=filtered.filter(function(w){return wkey(w)!==key});shown--}
   card.classList.toggle('known',on);
   card.querySelector('.kn').setAttribute('aria-pressed',String(on));
   if(S.hideKnown&&on){card.remove()}
-  updateCount();
+  updateCount();studyUI();
 }
 function say(word){
   try{
@@ -252,16 +303,26 @@ $('list').addEventListener('click',function(e){
   var t=e.target;
   var card=t.closest('article');if(!card)return;
   if(t.closest('.kn')){toggleKnown(card);return}
+  if(t.closest('.ok')){answer(card,true);return}
+  if(t.closest('.no')){answer(card,false);return}
+  if(t.closest('.ln')){
+    var k=card.dataset.k,b=t.closest('.ln');
+    if(learn[k])delete learn[k];
+    else{learn[k]={s:0,due:day(STEPS[0])};if(known.has(k))toggleKnown(card)}
+    saveLearn();b.textContent=learn[k]?'★':'☆';b.setAttribute('aria-pressed',String(!!learn[k]));studyUI();return}
   if(t.closest('.say')){say(card.querySelector('h3').textContent);return}
   if(t.classList.contains('blank')){t.classList.toggle('show');return}
   if(card.classList.contains('w'))card.classList.toggle('open');
 });
 $('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('blank')){e.preventDefault();e.target.classList.toggle('show')}});
-$('tabW').onclick=function(){S.tab='words';S.letter='';if(S.level==='PV')S.level='all';saveState();apply()};
-$('tabG').onclick=function(){S.tab='grammar';S.letter='';if(S.level!=='all'&&S.level!=='B2'&&S.level!=='C1')S.level='all';saveState();apply()};
-$('tabP').onclick=function(){S.tab='phrases';S.letter='';if(S.level!=='all'&&S.level!=='B2'&&S.level!=='C1'&&S.level!=='PV')S.level='all';saveState();apply()};
+$('todayBtn').onclick=function(){view=view==='today'?'':'today';apply()};
+$('reviewBtn').onclick=function(){view=view==='review'?'':'review';apply()};
+$('tabW').onclick=function(){view='';S.tab='words';S.letter='';if(S.level==='PV')S.level='all';saveState();apply()};
+$('tabG').onclick=function(){view='';S.tab='grammar';S.letter='';if(S.level!=='all'&&S.level!=='B2'&&S.level!=='C1')S.level='all';saveState();apply()};
+$('tabP').onclick=function(){view='';S.tab='phrases';S.letter='';if(S.level!=='all'&&S.level!=='B2'&&S.level!=='C1'&&S.level!=='PV')S.level='all';saveState();apply()};
 $('levels').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
+  if(view==='review'||(view==='today'&&!b.dataset.l))view='';
   if(b.dataset.l){S.level=b.dataset.l;if(S.letter&&S.tab==='words'){var has=data.words.some(function(w){return levelOK(w[2])&&w[0][0].toLowerCase()===S.letter});if(!has)S.letter=''}}
   else if(b.id==='hideBtn'){S.hide=!S.hide}
   else if(b.id==='knownBtn'){S.hideKnown=!S.hideKnown}
@@ -269,18 +330,19 @@ $('levels').addEventListener('click',function(e){
 });
 $('letters').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b||b.disabled)return;
-  S.letter=b.dataset.v;saveState();apply();scrollTo(0,0);
+  view='';S.letter=b.dataset.v;saveState();apply();scrollTo(0,0);
 });
-var qt=null;$('q').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(apply,150)});
+var qt=null;$('q').addEventListener('input',function(){clearTimeout(qt);view='';qt=setTimeout(apply,150)});
 function note(t){$('msg').textContent=t;setTimeout(function(){$('msg').textContent=''},4000)}
 $('copyBtn').onclick=function(){
-  var txt=JSON.stringify(Array.from(known));
+  var txt=JSON.stringify({known:Array.from(known),learn:learn});
   try{navigator.clipboard.writeText(txt).then(function(){note('Copied '+known.size+' known items.')},function(){note('Could not copy. Long-press to copy from the box below.');$('restoreBox').hidden=false;$('restoreTxt').value=txt})}
   catch(e){note('Could not copy. Long-press to copy from the box below.');$('restoreBox').hidden=false;$('restoreTxt').value=txt}
 };
 $('restoreBtn').onclick=function(){$('restoreBox').hidden=!$('restoreBox').hidden};
 $('restoreGo').onclick=function(){
-  try{var a=JSON.parse($('restoreTxt').value);if(!Array.isArray(a))throw 0;a.forEach(function(x){known.add(String(x))});saveKnown();note('Restored. Known items: '+known.size);apply()}
+  try{var o=JSON.parse($('restoreTxt').value),a=Array.isArray(o)?o:o.known;if(!Array.isArray(a))throw 0;
+    if(o.learn){Object.keys(o.learn).forEach(function(k){var x=o.learn[k];if(x&&typeof x.due==='string')learn[k]={s:Number(x.s)||0,due:x.due}});saveLearn()}a.forEach(function(x){known.add(String(x))});saveKnown();note('Restored. Known items: '+known.size);apply()}
   catch(e){note('That text is not a valid known list.')}
 };
 $('top').onclick=function(){scrollTo(0,0)};
