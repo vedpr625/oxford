@@ -55,6 +55,7 @@ main{padding:0 12px 80px;max-width:760px;margin:0 auto}
 .def{margin-top:6px}
 .ex{margin-top:4px;color:var(--mute);font-style:italic}
 .pt,.nt{margin-top:6px;font-size:.92em}
+.hi{margin-top:2px}
 .rv{display:flex;gap:8px;margin-top:10px}
 body.hide .w:not(.open) .def,body.hide .w:not(.open) .ex,body.hide .w:not(.open) .pt,body.hide .w:not(.open) .nt{filter:blur(7px);user-select:none}
 .g h3{margin:0;font-size:18px}
@@ -235,6 +236,7 @@ function wordHTML(w){
    '<div class="top"><h3>'+esc(w[0])+'</h3><span class="pos">'+esc(w[1])+'</span><span class="lv '+(/^\d/.test(w[2])?'n'+w[2]:w[2])+'">'+w[2]+'</span>'+
    '<span class="sp"><button class="ib say" aria-label="Pronounce">🔊</button><button class="ib ln" aria-label="Learn this word" title="Learn this word" aria-pressed="'+!!learn[key]+'">'+(learn[key]?'★':'☆')+'</button><button class="ib kn" aria-label="Mark as known" aria-pressed="'+isK+'">✓</button></span></div>'+
    '<div class="ipa">UK '+esc(w[3])+' · US '+esc(w[4])+'</div>'+
+   (w[9]?'<div class="hi" lang="hi">उच्चारण: '+esc(w[9])+'</div>':'')+
    '<div class="def">'+esc(w[5])+'</div><div class="ex">'+esc(w[6])+'</div>'+
    (w[7]?'<div class="pt"><b>Goes with:</b> '+esc(w[7])+'</div>':'')+
    (w[8]?'<div class="nt"><b>Note:</b> '+esc(w[8])+'</div>':'')+
